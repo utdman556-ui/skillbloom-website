@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050509">
+  <meta name="description" content="Skillbloom — Many Skills. One Blooming Standard.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050509'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='38' font-family='Arial' font-weight='700' fill='%2300eaff'%3ES%3C/text%3E%3C/svg%3E">
+  <title>Skillbloom® — Beyond Ordinary.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#050509; --white:#f7f7ff; --muted:#9695a6;
+      --cyan:#00eaff; --purple:#9255ff; --pink:#ff4ab8;
+      --line:rgba(255,255,255,.12);
+      --gradient:linear-gradient(110deg,#00eaff,#9255ff,#ff4ab8);
+      --font:"Space Grotesk",sans-serif;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    body::after{content:"";position:fixed;inset:0;z-index:10;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    ::selection{background:var(--purple);color:white}
+    .container{width:min(1250px,90%);margin:auto}
+    .gradient{background:var(--gradient);background-size:200% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:gradient 7s ease infinite}
+    @keyframes gradient{50%{background-position:100% center}}
+    .loader{position:fixed;inset:0;z-index:9999;background:#050509;display:grid;place-items:center;transition:.8s}
+    .loader.done{opacity:0;visibility:hidden}
+    .loader-logo{font-family:var(--font);font-size:38px;font-weight:700;letter-spacing:-2px;text-align:center}
+    .loader-line{width:160px;height:2px;background:#252430;margin:25px auto 0;overflow:hidden}
+    .loader-line::after{content:"";display:block;height:100%;width:45%;background:var(--gradient);animation:loading 1.3s ease-in-out infinite}
+    @keyframes loading{from{transform:translateX(-110%)}to{transform:translateX(340%)}}
+    .ambient{position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 10% 15%,rgba(0,234,255,.09),transparent 35%),radial-gradient(ellipse at 90% 40%,rgba(146,85,255,.10),transparent 35%),radial-gradient(ellipse at 50% 100%,rgba(255,74,184,.07),transparent 40%)}
+    .grid-bg{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.14;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:75px 75px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+    .navbar{position:fixed;z-index:1000;top:0;width:100%;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.06);background:rgba(5,5,9,.68);backdrop-filter:blur(24px)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .logo{font-family:var(--font);font-size:27px;font-weight:700;letter-spacing:-1.7px;white-space:nowrap}
+    .logo span{background:var(--gradient);background-clip:text;-webkit-background-clip:text;color:transparent}
+    .logo small{font-size:9px;vertical-align:top;color:#aaa}
+    .nav-links{display:flex;list-style:none;gap:35px}
+    .nav-links a{font-size:12px;color:#c1bfcc;transition:.3s}
+    .nav-links a:hover{color:var(--cyan)}
+    .nav-cta{border:1px solid rgba(255,255,255,.25);padding:12px 22px;border-radius:40px;font-size:12px;transition:.3s}
+    .nav-cta:hover{background:white;color:black}
+    .menu-toggle{display:none;border:0;background:none;color:white;font-size:27px;cursor:pointer}
+    .hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;padding:155px 0 110px}
+    .hero-content{position:relative;z-index:3;max-width:850px;pointer-events:none}
+    .hero-content a{pointer-events:auto}
+    .eyebrow{display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:3px;font-size:10px;color:#c0bdcb;margin-bottom:35px}
+    .eyebrow::before{content:"";width:27px;height:1px;background:var(--cyan)}
+    .status-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 15px var(--cyan);animation:pulse 2s infinite}
+    @keyframes pulse{50%{opacity:.3}}
+    .hero h1{font-family:var(--font);font-size:clamp(65px,10.5vw,143px);line-height:.91;letter-spacing:-.085em;font-weight:700;margin-bottom:35px}
+    .hero h1 .outline{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.65)}
+    .hero-description{color:var(--muted);max-width:490px;font-size:15px;line-height:1.9;margin-bottom:34px}
+    .actions{display:flex;flex-wrap:wrap;gap:14px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 26px;border-radius:50px;font-size:12px;font-weight:700;transition:.3s}
+    .btn-primary{color:#050509;background:var(--gradient)}
+    .btn-primary:hover{box-shadow:0 0 40px rgba(146,85,255,.4);transform:translateY(-5px)}
+    .btn-outline{border:1px solid var(--line);color:white}
+    .btn-outline:hover{border-color:var(--cyan);color:var(--cyan)}
+    .hero-meta{position:absolute;bottom:32px;left:5%;right:5%;display:flex;justify-content:space-between;color:#777582;font-size:9px;letter-spacing:2px;text-transform:uppercase;z-index:3}
+    #world{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+    .hero-orb-label{position:absolute;z-index:2;right:12%;top:77%;color:rgba(255,255,255,.65);font-size:9px;letter-spacing:4px;text-transform:uppercase;pointer-events:none}
+    .marquee{overflow:hidden;border-block:1px solid var(--line);padding:24px 0;background:rgba(255,255,255,.012)}
+    .marquee-track{display:flex;width:max-content;animation:marquee 35s linear infinite}
+    .marquee-track span{font-family:var(--font);font-size:14px;letter-spacing:3px;text-transform:uppercase;color:#aaa8b5;margin:0 35px}
+    .marquee-track span::after{content:"✳";color:var(--cyan);margin-left:70px}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+    section:not(.hero){padding:125px 0}
+    .section-label{color:var(--cyan);font-size:10px;text-transform:uppercase;letter-spacing:3px;margin-bottom:25px}
+    .heading{font-family:var(--font);font-size:clamp(43px,7vw,88px);line-height:1;letter-spacing:-.065em;font-weight:600}
+    .description{color:var(--muted);max-width:520px;font-size:14px;line-height:2;margin-top:25px}
+    .reveal{opacity:0;transform:translateY(35px);transition:opacity .8s,transform .8s}
+    .reveal.visible{opacity:1;transform:none}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:85px}
+    .about-art{min-height:490px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle,rgba(146,85,255,.18),transparent 55%),linear-gradient(140deg,#10101a,#07070c);border:1px solid var(--line)}
+    .about-symbol{font-family:var(--font);font-size:300px;font-weight:700;letter-spacing:-30px;background:var(--gradient);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(146,85,255,.3));animation:float 6s ease-in-out infinite}
+    .about-art::before,.about-art::after{content:"";position:absolute;width:75%;aspect-ratio:1;border:1px solid rgba(0,234,255,.22);border-radius:50%;transform:rotateX(70deg) rotateZ(25deg)}
+    .about-art::after{border-color:rgba(255,74,184,.25);transform:rotateX(70deg) rotateZ(-35deg)}
+    .art-caption{position:absolute;bottom:25px;left:25px;color:#9997a6;font-size:9px;letter-spacing:3px}
+    .about-copy p{color:var(--muted);font-size:14px;line-height:2;margin-top:20px}
+    .signature{font-family:var(--font);font-size:21px;margin-top:35px}
+    @keyframes float{50%{transform:translateY(-20px) rotateY(10deg)}}
+    .services-top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:65px}
+    .services-note{max-width:270px;color:var(--muted);font-size:13px;line-height:1.9}
+    .service-list{border-top:1px solid var(--line)}
+    .service{display:grid;grid-template-columns:65px 1fr 60px;align-items:center;gap:20px;padding:29px 12px;position:relative;border-bottom:1px solid var(--line);overflow:hidden;transition:.35s}
+    .service::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,234,255,.08),rgba(146,85,255,.10),rgba(255,74,184,.04));opacity:0;transition:.4s}
+    .service:hover::before{opacity:1}.service:hover{padding-left:25px}
+    .service-number{color:#656370;font-size:11px;z-index:1}
+    .service-name{font-family:var(--font);font-size:clamp(20px,3vw,34px);letter-spacing:-1.5px;font-weight:500;z-index:1;transition:.3s}
+    .service:hover .service-name{background:var(--gradient);background-clip:text;-webkit-background-clip:text;color:transparent}
+    .service-arrow{font-size:23px;color:#888694;text-align:right;transition:.3s;z-index:1}
+    .service:hover .service-arrow{color:var(--cyan);transform:translate(5px,-5px)}
+    .statement{text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,rgba(146,85,255,.14),transparent 65%)}
+    .statement h2{font-family:var(--font);font-size:clamp(45px,8vw,110px);line-height:1.06;letter-spacing:-.07em;max-width:1100px;margin:auto}
+    .statement p{max-width:530px;margin:30px auto 0;color:var(--muted);line-height:2;font-size:14px}
+    .values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:35px;margin-top:70px}
+    .value{padding-top:25px;border-top:1px solid var(--line)}
+    .value-number{color:var(--cyan);font-size:11px;letter-spacing:2px;margin-bottom:35px}
+    .value h3{font-family:var(--font);font-size:26px;margin-bottom:15px}
+    .value p{color:var(--muted);font-size:13px;line-height:1.9}
+    .contact{text-align:center;background:radial-gradient(ellipse at 50% 100%,rgba(255,74,184,.13),transparent 65%)}
+    .contact h2{font-family:var(--font);font-size:clamp(53px,10vw,125px);line-height:.98;letter-spacing:-.075em}
+    .contact-text{max-width:500px;margin:30px auto 38px;color:var(--muted);font-size:14px;line-height:2}
+    .contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:13px;margin-top:40px}
+    .contact-link{padding:16px 23px;border:1px solid var(--line);border-radius:50px;font-size:12px;transition:.3s}
+    .contact-link:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-4px)}
+    .emails{display:flex;justify-content:center;flex-wrap:wrap;gap:25px;margin-top:35px;color:#aaa8b5;font-size:13px}
+    .emails a:hover{color:var(--pink)}
+    footer{padding:35px 0;border-top:1px solid var(--line)}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .footer-copy,.footer-tag{color:#777582;font-size:10px}
+    .back-top{color:var(--cyan);font-size:12px}
+    .cursor{position:fixed;z-index:9998;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 20px var(--cyan);pointer-events:none;transform:translate(-50%,-50%);display:none}
+    .cursor-ring{position:fixed;z-index:9997;width:38px;height:38px;border:1px solid rgba(0,234,255,.6);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);display:none}
+    @media(hover:hover) and (pointer:fine){body,a,button{cursor:none}.cursor,.cursor-ring{display:block}}
+    @media(max-width:700px){
+      .navbar{padding:16px 0}.nav-links{display:none;position:absolute;top:68px;left:5%;width:90%;padding:28px;background:#101019;border:1px solid var(--line);border-radius:18px;flex-direction:column;gap:25px}.nav-links.active{display:flex}.nav-cta{display:none}.menu-toggle{display:block}
+      .hero{min-height:94svh;padding-top:135px}.hero h1{font-size:clamp(60px,14vw,94px);letter-spacing:-.075em}.hero-description{font-size:13px;max-width:95%}.hero-meta{font-size:8px;letter-spacing:1px}.hero-orb-label{display:none}
+      section:not(.hero){padding:90px 0}.about-grid{grid-template-columns:1fr;gap:40px}.about-art{min-height:330px}.about-symbol{font-size:230px}.services-top{flex-direction:column;align-items:start}.service{grid-template-columns:35px 1fr 25px;gap:10px;padding:23px 0}.service-name{font-size:19px;letter-spacing:-.7px}.values-grid{grid-template-columns:1fr;gap:40px}.footer-inner{flex-direction:column;text-align:center}.emails{flex-direction:column;gap:15px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="loader" id="loader"><div><div class="loader-logo">skill<span class="gradient">bloom</span>®</div><div class="loader-line"></div></div></div>
+  <div class="ambient"></div><div class="grid-bg"></div>
+  <div class="cursor" id="cursor"></div><div class="cursor-ring" id="cursorRing"></div>
+  <header class="navbar"><div class="container nav-inner">
+    <a href="#home" class="logo">skill<span>bloom</span><small>®</small></a>
+    <nav aria-label="Main navigation"><ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#services">Expertise</a></li><li><a href="#values">Our Standard</a></li><li><a href="#contact">Contact</a></li>
+    </ul></nav>
+    <a href="#contact" class="nav-cta">Start a Project ↗</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </div></header>
+  <main>
+    <section class="hero" id="home">
+      <canvas id="world" aria-hidden="true"></canvas>
+      <div class="container"><div class="hero-content reveal">
+        <div class="eyebrow"><span class="status-dot"></span>A New Dimension of Digital Excellence</div>
+        <h1>Many Skills.<br><span class="gradient">One Blooming</span><br><span class="outline">Standard.</span></h1>
+        <p class="hero-description">Where creativity meets intelligence. We bring together technology, design and digital expertise to transform ambitious ideas into meaningful experiences.</p>
+        <div class="actions"><a href="#services" class="btn btn-primary magnetic">Discover Our Universe ↗</a><a href="#about" class="btn btn-outline magnetic">The Skillbloom Story</a></div>
+      </div></div>
+      <div class="hero-orb-label">An ecosystem of possibilities</div>
+      <div class="hero-meta"><span>Creative Intelligence</span><span>Digital Innovation</span><span>Excellence Without Limits</span></div>
+    </section>
+    <div class="marquee" aria-label="Our areas of expertise"><div class="marquee-track" aria-hidden="true">
+      <span>Digital Excellence</span><span>Creative Intelligence</span><span>Technology</span><span>Innovation</span><span>Digital Excellence</span><span>Creative Intelligence</span><span>Technology</span><span>Innovation</span>
+    </div></div>
+    <section id="about"><div class="container about-grid">
+      <div class="about-art reveal"><div class="about-symbol">S</div><div class="art-caption">The Skillbloom identity / 001</div></div>
+      <div class="about-copy reveal"><div class="section-label">01 / The Identity</div>
+        <h2 class="heading">We don't follow<br>standards.<br><span class="gradient">We bloom beyond.</span></h2>
+        <p>Skillbloom is a digital solutions brand built around a simple but powerful philosophy: exceptional results happen when different skills come together under one standard.</p>
+        <p>We combine creative thinking, technological capabilities and business support to help individuals and organisations navigate an increasingly digital world.</p>
+        <p>From the first idea to the final execution, our focus remains on quality, innovation, meaningful communication and results.</p>
+        <div class="signature gradient">Many Skills. One Blooming Standard.</div>
+      </div>
+    </div></section>
+    <section id="services"><div class="container">
+      <div class="services-top reveal"><div><div class="section-label">02 / Our Capabilities</div><h2 class="heading">One universe.<br><span class="gradient">Endless expertise.</span></h2></div><p class="services-note">Explore the disciplines that make Skillbloom a versatile digital solutions partner.</p></div>
+      <div class="service-list">
+        <a href="#contact" class="service reveal"><span class="service-number">01</span><span class="service-name">Website Design &amp; Development</span><span class="service-arrow">↗</span></a>
+        <a href="#contact" class="service reveal"><span class="service-number">02</span><span class="service-name">Social Media Management</span><span class="service-arrow">↗</span></a>
+        <a href="#contact" class="service reveal"><span class="service-number">03</span><span class="service-name">Digital Marketing &amp; Business Advertising</span><span class="service-arrow">↗</span></a>
+        <a href="#contact" class="service reveal"><span class="service-number">04</span><span class="service-name">Graphic Design</span><span class="service-arrow">↗</span></a>
+        <a href="#contact" class="service reveal"><span class="service-number">05</span><span class="service-name">Website &amp; App Testing</span><span class="service-arrow">↗</span></a>
+        <a href="#contact" class="service reveal"><span class="service-number">06</span><span class="service-name">Cybersecurity Checks</span><span class="service-arrow">↗</span></a>
+        <a href="#contact" class="service reveal"><span class="service-number">07</span><span class="service-name">Content Creation</span><span class="service-arrow">↗</span></a>
+        <a href="#contact" class="service reveal"><span class="service-number">08</span><span class="service-name">Copywriting</span><span class="service-arrow">↗</span></a>
+        <a href="#contact" class="service reveal"><span class="service-number">09</span><span class="service-name">Proofreading</span><span class="service-arrow">↗</span></a>
+        <a href="#contact" class="service reveal"><span class="service-number">10</span><span class="service-name">Virtual Assistance</span><span class="service-arrow">↗</span></a>
+        <a href="#contact" class="service reveal"><span class="service-number">11</span><span class="service-name">Data Entry</span><span class="service-arrow">↗</span></a>
+        <a href="#contact" class="service reveal"><span class="service-number">12</span><span class="service-name">Customer Service</span><span class="service-arrow">↗</span></a>
+        <a href="#contact" class="service reveal"><span class="service-number">13</span><span class="service-name">Cyber Friendship</span><span class="service-arrow">↗</span></a>
+        <a href="#contact" class="service reveal"><span class="service-number">14</span><span class="service-name">Tutoring &amp; Educational Support</span><span class="service-arrow">↗</span></a>
+      </div>
+    </div></section>
+    <section class="statement"><div class="container reveal"><div class="section-label">03 / The Philosophy</div><h2>Your vision.<br>Our <span class="gradient">intelligence.</span><br>Limitless possibilities.</h2><p>We don't believe in ordinary solutions for extraordinary ambitions. Every project deserves thought, precision and an approach that makes it stand out.</p></div></section>
+    <section id="values"><div class="container">
+      <div class="reveal"><div class="section-label">04 / The Skillbloom Standard</div><h2 class="heading">Different skills.<br><span class="gradient">One philosophy.</span></h2><p class="description">Our approach is built on the principles that define how we work and the quality we aim to deliver.</p></div>
+      <div class="values-grid">
+        <div class="value reveal"><div class="value-number">01 / PRECISION</div><h3>Intentional Creativity</h3><p>Every decision has a purpose. We combine creative exploration with thoughtful execution.</p></div>
+        <div class="value reveal"><div class="value-number">02 / INNOVATION</div><h3>Forward Thinking</h3><p>We embrace emerging technology and smarter ways to solve modern digital challenges.</p></div>
+        <div class="value reveal"><div class="value-number">03 / EXCELLENCE</div><h3>Quality First</h3><p>We value clear communication, attention to detail and a commitment to delivering quality work.</p></div>
+      </div>
+    </div></section>
+    <section class="contact" id="contact"><div class="container reveal">
+      <div class="section-label">05 / Your Next Chapter Starts Here</div><h2>Think it.<br><span class="gradient">Let's bloom it.</span></h2>
+      <p class="contact-text">Have a business to elevate, an idea to develop or a challenge to solve? Let's create something meaningful together.</p>
+      <a class="btn btn-primary magnetic" href="https://t.me/manuelgold5" target="_blank" rel="noopener noreferrer">Let's Start a Conversation ↗</a>
+      <div class="contact-links"><a class="contact-link" href="https://t.me/manuelgold5" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a class="contact-link" href="https://wa.me/2348104159312" target="_blank" rel="noopener noreferrer">WhatsApp · @manuel_18161 ↗</a></div>
+      <div class="emails"><a href="mailto:Utdman556@gmail.com">Utdman556@gmail.com</a><a href="mailto:Ebetck908@gmail.com">Ebetck908@gmail.com</a></div>
+    </div></section>
+  </main>
+  <footer><div class="container footer-inner"><a href="#home" class="logo">skill<span>bloom</span><small>®</small></a><p class="footer-copy">© <span id="year"></span> Skillbloom. All rights reserved.</p><p class="footer-tag">MANY SKILLS. ONE BLOOMING STANDARD.</p><a href="#home" class="back-top">Back to top ↑</a></div></footer>
+  <script type="module">
+    import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+    const canvas=document.getElementById("world"),hero=document.querySelector(".hero");
+    try{
+      const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100);
+      camera.position.z=8;
+      const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"low-power"});
+      renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;
+      const geometry=new THREE.IcosahedronGeometry(1.65,5),material=new THREE.MeshPhysicalMaterial({color:0x7d48e9,metalness:.28,roughness:.19,clearcoat:1,emissive:0x29115c,emissiveIntensity:.35});
+      const core=new THREE.Mesh(geometry,material);core.position.set(2.45,.1,0);scene.add(core);
+      scene.add(new THREE.AmbientLight(0xffffff,1.1));
+      const cyan=new THREE.PointLight(0x00eaff,85,15);cyan.position.set(3,3,4);scene.add(cyan);
+      const pink=new THREE.PointLight(0xff35bd,95,15);pink.position.set(1,-3,3);scene.add(pink);
+      const purple=new THREE.PointLight(0x8650ff,90,15);purple.position.set(-2,2,-2);scene.add(purple);
+      const rings=[];
+      [[2.2,.012,0x00eaff,1.1,.4],[2.55,.009,0xff4ab8,1.8,-.6],[1.95,.015,0x9255ff,.3,1.2]].forEach(r=>{
+        const ring=new THREE.Mesh(new THREE.TorusGeometry(r[0],r[1],12,180),new THREE.MeshBasicMaterial({color:r[2],transparent:true,opacity:.8}));
+        ring.position.copy(core.position);ring.rotation.set(r[3],r[4],0);scene.add(ring);rings.push(ring);
+      });
+      const count=850,positions=new Float32Array(count*3);
+      for(let i=0;i<count;i++){const n=i*3;positions[n]=(Math.random()-.5)*13;positions[n+1]=(Math.random()-.5)*8;positions[n+2]=(Math.random()-.5)*5}
+      const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(positions,3));
+      const particles=new THREE.Points(pg,new THREE.PointsMaterial({color:0x8bdfff,size:.018,transparent:true,opacity:.7}));scene.add(particles);
+      const pointer={x:0,y:0},target={x:0,y:0};
+      if(matchMedia("(hover: hover) and (pointer: fine)").matches)addEventListener("pointermove",e=>{pointer.x=(e.clientX/innerWidth-.5)*2;pointer.y=(e.clientY/innerHeight-.5)*2},{passive:true});
+      const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches,clock=new THREE.Clock();
+      function animate(){
+        requestAnimationFrame(animate);const time=clock.getElapsedTime();
+        target.x+=(pointer.x-target.x)*.025;target.y+=(pointer.y-target.y)*.025;
+        if(!reduced){core.rotation.y=time*.13+target.x*.15;core.rotation.x=Math.sin(time*.35)*.12;core.position.y=.1+Math.sin(time*.6)*.12;rings.forEach((ring,i)=>{ring.rotation.z+=(i+1)*.0015;ring.rotation.y+=.001});particles.rotation.y=time*.008}
+        if(hero.getBoundingClientRect().bottom>0){camera.position.x+=(target.x*.12-camera.position.x)*.025;camera.position.y+=(-target.y*.1-camera.position.y)*.025;camera.lookAt(0,0,0);renderer.render(scene,camera)}
+      }
+      function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);const mobile=innerWidth<700;core.scale.setScalar(mobile?.7:1);core.position.x=mobile?2.3:2.45;rings.forEach(r=>r.scale.setScalar(mobile?.72:1))}
+      addEventListener("resize",resize,{passive:true});resize();animate();
+    }catch(error){console.error("3D environment unavailable:",error);canvas.style.display="none"}
+  </script>
+  <script>
+    "use strict";
+    addEventListener("load",()=>setTimeout(()=>document.getElementById("loader").classList.add("done"),500));
+    document.getElementById("year").textContent=new Date().getFullYear();
+    const menuToggle=document.getElementById("menuToggle"),navLinks=document.getElementById("navLinks");
+    menuToggle.addEventListener("click",()=>{const open=navLinks.classList.toggle("active");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");menuToggle.textContent=open?"×":"☰"});
+    navLinks.addEventListener("click",e=>{if(e.target.closest("a")){navLinks.classList.remove("active");menuToggle.setAttribute("aria-expanded","false");menuToggle.textContent="☰"}});
+    const items=document.querySelectorAll(".reveal");
+    if("IntersectionObserver"in window){const observer=new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");obs.unobserve(entry.target)}}),{threshold:.12});items.forEach(item=>observer.observe(item))}else items.forEach(item=>item.classList.add("visible"));
+    const cursor=document.getElementById("cursor"),ring=document.getElementById("cursorRing");
+    if(matchMedia("(hover:hover) and (pointer:fine)").matches){let mx=0,my=0,rx=0,ry=0;addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+"px";cursor.style.top=my+"px"},{passive:true});function move(){rx+=(mx-rx)*.15;ry+=(my-ry)*.15;ring.style.left=rx+"px";ring.style.top=ry+"px";requestAnimationFrame(move)}move();document.querySelectorAll("a,button").forEach(el=>{el.addEventListener("pointerenter",()=>{ring.style.width="58px";ring.style.height="58px";ring.style.borderColor="#ff4ab8"});el.addEventListener("pointerleave",()=>{ring.style.width="38px";ring.style.height="38px";ring.style.borderColor="rgba(0,234,255,.6)"})});
+      document.querySelectorAll(".magnetic").forEach(button=>{button.addEventListener("pointermove",e=>{const r=button.getBoundingClientRect();const x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;button.style.transform=`translate(${x*.12}px,${y*.12}px)`});button.addEventListener("pointerleave",()=>button.style.transform="")});
+    }
+  </script>
+</body>
+</html>
